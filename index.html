@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17212b">
+  <title>CS350 Project Handbook | Campus Lost & Found</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview"><span class="brand-mark">350</span><span>CS350 <small>PROJECT HANDBOOK</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <div class="top-actions"><span class="offline"><i></i> Works offline</span><button id="printBtn" class="print-btn">Print / Save PDF</button></div>
+  </header>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-label">HANDBOOK</div>
+    <nav id="navigation">
+      <a href="#overview" class="active">01 · Project overview</a>
+      <a href="#mindmap">02 · Project mind map</a>
+      <a href="#architecture">03 · How the program works</a>
+      <a href="#authentication">04 · Authentication</a>
+      <a href="#reports">05 · Report management</a>
+      <a href="#storage">06 · CSV file handling</a>
+      <a href="#gui">07 · Swing interface</a>
+      <a href="#java">08 · Java & OOP concepts</a>
+      <a href="#testing">09 · Testing & demo</a>
+      <a href="#questions">10 · Lecturer questions</a>
+    </nav>
+    <div class="sidebar-note"><strong>Study tip</strong><p>Read a feature, trace the classes involved, then explain it in your own words without looking.</p></div>
+  </aside>
+  <main class="content">
+    <section class="hero" id="overview">
+      <div class="eyebrow">CS350 · OBJECT-ORIENTED PROGRAMMING</div>
+      <h1>Campus Lost &amp; Found<br><em>Project Handbook</em></h1>
+      <p class="hero-copy">A practical guide to understanding the application, following its code and explaining its design during the project presentation.</p>
+      <div class="hero-meta"><span>Group 10</span><span>Java · Swing · CSV</span><span>Offline reference</span></div>
+    </section>
+    <section class="section intro-grid">
+      <div><div class="eyebrow">START HERE</div><h2>What are we building?</h2><p>The Campus Lost and Found Coordinator is a desktop application that helps members of a campus community record lost and found belongings, search reports and manage their status.</p><p>Instead of relying only on verbal messages or scattered notices, users can submit information in one place and return to search it later.</p></div>
+      <div class="callout"><strong>The simple explanation</strong><p>A user signs in, records an item as lost or found, and the application saves that report. Other users can view or search reports. An approved Coordinator/Admin can approve other administrators and update report statuses.</p></div>
+    </section>
+    <section class="section" id="mindmap">
+      <div class="eyebrow">THE BIG PICTURE</div><h2>Project mind map</h2><p class="muted">Start from the centre. Each branch represents one area you should understand.</p>
+      <div class="mindmap">
+        <div class="map-center">CAMPUS LOST<br>&amp; FOUND</div>
+        <div class="map-grid">
+          <article class="map-node"><b>01 · Purpose</b><span>Problem · Aim · Objectives · Users</span></article>
+          <article class="map-node"><b>02 · Accounts</b><span>Register · Login · Roles · Approval</span></article>
+          <article class="map-node"><b>03 · Reports</b><span>Lost · Found · Search · Status</span></article>
+          <article class="map-node"><b>04 · Storage</b><span>CSV files · Load · Save · Persistence</span></article>
+          <article class="map-node"><b>05 · Interface</b><span>Swing · Forms · Buttons · Events</span></article>
+          <article class="map-node"><b>06 · Java concepts</b><span>Classes · Objects · Lists · Exceptions</span></article>
+          <article class="map-node"><b>07 · Quality</b><span>Validation · Testing · Code structure</span></article>
+          <article class="map-node"><b>08 · Presentation</b><span>Demo · Code walkthrough · Q&amp;A</span></article>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="architecture">
+      <div class="eyebrow">FOLLOW THE FLOW</div><h2>How the program works</h2><p>The program is separated into three broad responsibilities: the interface, the application logic and the data storage.</p>
+      <div class="flow">
+        <div class="flow-step"><small>1 · USER INTERFACE</small><b>Main.java</b><span>Displays windows, forms, buttons and messages using Swing.</span></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row"><div class="flow-step"><small>2A · ACCOUNT LOGIC</small><b>AuthenticationService</b><span>Registration, login, logout and admin approval.</span></div><div class="flow-step"><small>2B · REPORT LOGIC</small><b>LostAndFoundSystem</b><span>Create, search, list and update reports.</span></div></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step"><small>3 · DATA ACCESS</small><b>CsvStorage</b><span>Reads and writes users.csv and reports.csv.</span></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row"><div class="data-chip">users.csv</div><div class="data-chip">reports.csv</div></div>
+      </div>
+      <div class="note"><b>Important distinction:</b> Main.java connects the parts and handles user interaction. The service classes contain the main application rules. CsvStorage handles file persistence.</div>
+      <h3>Key source files</h3>
+      <div class="table-wrap"><table><thead><tr><th>File</th><th>Responsibility in simple terms</th></tr></thead><tbody>
+      <tr><td><code>Main.java</code></td><td>Starts the program and builds the Swing interface.</td></tr>
+      <tr><td><code>AuthenticationService.java</code></td><td>Controls account registration, sign-in, sign-out and administrator approval.</td></tr>
+      <tr><td><code>User.java</code></td><td>Represents a user account, its role, approval state and password hash.</td></tr>
+      <tr><td><code>LostAndFoundSystem.java</code></td><td>Contains the operations for creating, searching, viewing and updating reports.</td></tr>
+      <tr><td><code>Report.java</code></td><td>Represents one lost or found item report.</td></tr>
+      <tr><td><code>CsvStorage.java</code></td><td>Loads and saves account and report data in CSV files.</td></tr>
+      <tr><td><code>UserSaver.java</code></td><td>A small interface that lets authentication request saving without depending directly on CSV.</td></tr>
+      <tr><td><code>Student.java</code></td><td>A retained model from the earlier version; it is not currently used by the active registration workflow.</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="section" id="authentication">
+      <div class="eyebrow">FEATURE GUIDE 01</div><h2>Authentication &amp; user management</h2>
+      <p><b>Purpose:</b> Make sure people use an account and give administrator-only actions to approved administrators.</p>
+      <h3>Account roles</h3><div class="role-grid"><div><b>Student</b><p>Can register and use the reporting features.</p><small>Automatically approved</small></div><div><b>Campus Staff</b><p>Can register and use the reporting features.</p><small>Automatically approved</small></div><div><b>Coordinator/Admin</b><p>Can approve other admin requests and update report statuses.</p><small>Approval required, except first admin</small></div></div>
+      <h3>How registration works</h3><ol><li>On first launch, no approved administrator exists, so the initial setup option is shown.</li><li>The first Coordinator/Admin creates an account through initial setup and is automatically approved.</li><li>Students and Campus Staff are approved automatically when they register.</li><li>Further Coordinator/Admin registrations are saved as pending.</li><li>An existing approved administrator can approve a pending administrator.</li><li>A pending administrator cannot sign in until approved.</li></ol>
+      <h3>Password handling</h3><p>The application does not store the original password as plain text. <code>User.java</code> generates a random salt and derives a password hash using PBKDF2WithHmacSHA256. During login, the entered password is processed using the saved salt and compared with the stored hash.</p>
+      <div class="note">The current implementation uses 120,000 PBKDF2 iterations and a 256-bit derived key. Explain this as a coursework password-hashing demonstration, not a claim that the whole application is production-ready.</div>
+      <h3>Classes to trace</h3><p><code>Main.java</code> collects form input → <code>AuthenticationService.java</code> applies the rules → <code>User.java</code> represents the account → <code>UserSaver</code> passes account data to storage.</p>
+    </section>
+    <section class="section" id="reports">
+      <div class="eyebrow">FEATURE GUIDE 02</div><h2>Lost &amp; found report management</h2>
+      <p><b>Purpose:</b> Record useful details about belongings so reports can be viewed and searched later.</p>
+      <h3>Creating a report</h3><ol><li>The signed-in user chooses “Report lost item” or “Report found item”.</li><li>The form collects item name, category, colour, location, date and description.</li><li><code>Main.java</code> passes the values and current user to <code>LostAndFoundSystem</code>.</li><li>The service creates a <code>Report</code> with a unique report ID, the owner's user ID, report type and initial status <code>OPEN</code>.</li><li>The report is added to the in-memory list and saved through <code>CsvStorage</code>.</li></ol>
+      <h3>Viewing and searching</h3><p>The application can display all reports or search using a keyword. Search is case-insensitive and checks fields such as item name, category, colour, location, description, report type and status.</p>
+      <h3>Report statuses</h3><div class="status-list"><span>OPEN</span><span>CLAIMED</span><span>RETURNED</span><span>CLOSED</span></div><p>An approved Coordinator/Admin can update a report's status. The service checks the administrator's approval before making the change.</p>
+      <div class="note">If saving fails after a report or status change, the service attempts to undo the in-memory change. This prevents the running application from showing a change that was not successfully saved.</div>
+    </section>
+    <section class="section" id="storage">
+      <div class="eyebrow">FEATURE GUIDE 03</div><h2>CSV file handling &amp; persistence</h2>
+      <p><b>Purpose:</b> Keep account and report information after the application is closed.</p>
+      <div class="file-grid"><div><span class="file-icon">CSV</span><b>users.csv</b><p>Stores user IDs, names, email addresses, roles, password salts, password hashes and approval state.</p></div><div><span class="file-icon">CSV</span><b>reports.csv</b><p>Stores report IDs, owner IDs, item details, report type and status.</p></div></div>
+      <h3>What happens on startup?</h3><p><code>Main.java</code> creates <code>CsvStorage</code>, loads saved users, creates the authentication service and creates <code>LostAndFoundSystem</code>, which loads saved reports. The interface is then displayed.</p>
+      <h3>What happens when data is saved?</h3><p>The service asks the storage class to save the current list. <code>CsvStorage</code> converts fields to Base64 text and writes them to a temporary file before replacing the target file. The temporary-file approach helps reduce the chance of leaving a partly written data file.</p>
+      <div class="note"><b>Do not confuse encoding with encryption.</b> Base64 makes the CSV representation easier to store safely when fields contain commas or special characters; it does not hide the data. Passwords are separately stored as salted hashes.</div>
+      <h3>Persistence demonstration</h3><ol><li>Sign in and create a report.</li><li>Close the application normally.</li><li>Reopen it from the same working directory.</li><li>Sign in and view reports again.</li><li>Show that the previously saved report is still present.</li></ol>
+    </section>
+    <section class="section" id="gui">
+      <div class="eyebrow">FEATURE GUIDE 04</div><h2>Graphical user interface</h2>
+      <p>The application uses Java Swing, a Java library for building desktop interfaces.</p>
+      <div class="concept-grid"><div><b>JFrame</b><p>Main application window.</p></div><div><b>JPanel</b><p>Groups related interface components.</p></div><div><b>JButton</b><p>Lets the user trigger an action.</p></div><div><b>JTextField</b><p>Collects text input.</p></div><div><b>JPasswordField</b><p>Collects password input with masked display.</p></div><div><b>JOptionPane</b><p>Displays dialogs, prompts and messages.</p></div></div>
+      <h3>Event handling</h3><p>A button is connected to an action listener. When a user clicks it, the listener runs the relevant code—for example, opening a report form, calling the login method or refreshing the report list.</p>
+      <h3>Why separate the GUI from the logic?</h3><p>The interface collects input and displays results. The service classes enforce the application rules. This separation makes the program easier to understand, test and maintain.</p>
+    </section>
+    <section class="section" id="java">
+      <div class="eyebrow">CODE WALKTHROUGH</div><h2>Java &amp; OOP concepts</h2>
+      <div class="concept-list">
+        <article><b>Classes and objects</b><p>A class is a definition; an object is an instance created from it. <code>User</code> defines account data and behaviour; each registered account is a User object.</p></article>
+        <article><b>Encapsulation</b><p>Fields in <code>User</code> and <code>Report</code> are private. Other classes access information through methods such as getters. This controls how data is accessed.</p></article>
+        <article><b>Constructors</b><p>Constructors initialise new objects. For example, the <code>Report</code> constructor receives the report details and sets its initial status.</p></article>
+        <article><b>Methods</b><p>Methods group actions into reusable units, such as <code>login()</code>, <code>searchReports()</code> and <code>saveReports()</code>.</p></article>
+        <article><b>ArrayList and List</b><p>The application keeps users and reports in lists while it is running. An ArrayList can grow as new records are added.</p></article>
+        <article><b>Loops and conditionals</b><p>Loops process records, such as checking each report during a search. Conditions apply rules, such as allowing only an approved administrator to update status.</p></article>
+        <article><b>Exception handling</b><p>Methods that perform file operations can throw <code>IOException</code>. The program catches errors and displays messages instead of silently failing.</p></article>
+        <article><b>Interfaces and lambda expressions</b><p><code>UserSaver</code> defines a save operation. <code>storage::saveUsers</code> supplies that operation as a method reference. Swing action listeners also use lambda expressions.</p></article>
+        <article><b>Enums</b><p><code>User.Role</code> and <code>Report.Status</code> restrict values to defined options rather than arbitrary strings.</p></article>
+      </div>
+      <div class="note"><b>Be accurate in the walkthrough:</b> The active project demonstrates classes, objects, encapsulation, constructors, methods, collections, loops, conditionals, exceptions, an interface, method references and enums. Do not claim inheritance or polymorphism is a major feature unless you can point to a real example in the source.</div>
+    </section>
+    <section class="section" id="testing">
+      <div class="eyebrow">DEMONSTRATION PLAN</div><h2>Testing &amp; presentation</h2>
+      <h3>Suggested live demonstration order</h3><ol><li>Explain the problem and introduce the application.</li><li>Show first-time administrator setup if using a clean data folder, or explain that it has already been completed.</li><li>Sign in as a student or staff member.</li><li>Create a lost item report.</li><li>Create a found item report.</li><li>View all reports and search using a keyword.</li><li>Sign in as an approved administrator and demonstrate status management.</li><li>If practical, show the admin approval workflow with a pending admin account.</li><li>Close and reopen the application to demonstrate saved data.</li></ol>
+      <h3>Test cases worth understanding</h3><div class="table-wrap"><table><thead><tr><th>Test</th><th>Expected result</th></tr></thead><tbody><tr><td>Wrong email or password</td><td>Login is rejected with a clear message.</td></tr><tr><td>Register an existing email</td><td>Registration is rejected.</td></tr><tr><td>Register a student or staff member</td><td>Account is approved automatically.</td></tr><tr><td>Register another administrator</td><td>Request remains pending until approval.</td></tr><tr><td>Pending admin tries to log in</td><td>Login is denied with a pending-approval message.</td></tr><tr><td>Search for an existing keyword</td><td>Matching reports are displayed.</td></tr><tr><td>Non-admin tries to update status</td><td>Operation is rejected.</td></tr><tr><td>Restart after saving a report</td><td>Saved report is loaded again.</td></tr></tbody></table></div>
+      <h3>How to explain a feature</h3><p>Use this simple pattern: <b>Purpose → Input → Processing → Output → Storage.</b> For example: “A student enters the details of a lost phone. The interface sends those details to the report service. The service creates a report object, adds it to the list and asks the CSV storage class to save it. The report can then be viewed after restarting the program.”</p>
+    </section>
+    <section class="section" id="questions">
+      <div class="eyebrow">CHECK YOUR UNDERSTANDING</div><h2>Questions the lecturer may ask</h2><p class="muted">Try answering before opening each suggested answer.</p>
+      <div class="qa-list">
+        <details><summary>Why did you use ArrayList?</summary><p>Because the number of reports and users can change while the program runs. ArrayList allows us to add records dynamically and loop through them.</p></details>
+        <details><summary>What is the difference between User and AuthenticationService?</summary><p>User represents one account and its data. AuthenticationService performs operations and rules involving accounts, such as registration, login and approval.</p></details>
+        <details><summary>Why do you hash passwords?</summary><p>So the original password is not stored directly. The application stores a salted PBKDF2 hash and checks a password by deriving and comparing a hash during login.</p></details>
+        <details><summary>What is the purpose of CsvStorage?</summary><p>It handles reading and writing users and reports so data remains available after the application closes.</p></details>
+        <details><summary>Is Base64 encryption?</summary><p>No. Base64 is an encoding format, not encryption. Password protection comes from salted password hashing.</p></details>
+        <details><summary>Why is the initial administrator treated differently?</summary><p>The system needs one trusted administrator to approve later administrator requests. The first administrator is created through a special first-time setup and is automatically approved.</p></details>
+        <details><summary>Why separate the interface and business logic?</summary><p>It keeps display code separate from the rules that manage accounts and reports. This makes the program easier to test and maintain.</p></details>
+        <details><summary>What happens if saving a report fails?</summary><p>The report service removes the newly added report from its in-memory list and passes the file error back to the interface to be handled.</p></details>
+        <details><summary>Does the system use a database?</summary><p>No. It uses local CSV files for this coursework version. The files are loaded into lists when the program starts and saved when data changes.</p></details>
+        <details><summary>What is a limitation of the application?</summary><p>It uses local CSV files rather than a shared database, and search is basic keyword matching rather than fuzzy or advanced search. It is a coursework demonstration, not a production deployment.</p></details>
+      </div>
+    </section>
+    <footer><span>CS350 · Group 10</span><span>Built as an offline learning companion</span><a href="#overview">Back to top ↑</a></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
